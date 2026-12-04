@@ -13,6 +13,14 @@
     <meta name="author" content="JSONPath Extractor" />
     <meta name="google-site-verification" content="CouZGxV-4XwSz9PVywr6s3NMWjYrtlyGMQXQeAGyaLY" />
 
+    <!-- Typography: Inter + JetBrains Mono (Linear-inspired developer tool aesthetic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
     <!-- Open Graph Meta Tags -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://extractjsonpath.com/" />
@@ -411,7 +419,8 @@
                   <p>
                     Input your target JSONPath query in the sandbox input field, or simply click the copy
                     icon next to any node in the tree viewer to automatically generate absolute,
-                    bracket, deep scan, wildcard, and filter expressions.
+                    bracket, deep scan, wildcard, and filter expressions. Copy any generated path and
+                    reuse it in your application, API tests, or automation scripts.
                   </p>
                 </div>
               </li>
@@ -429,56 +438,17 @@
             </ol>
           </section>
 
-          <!-- Section: Automatically Generate JSONPath Expressions -->
-          <section class="seo-card" id="generate-jsonpath">
-            <h2>Automatically Generate JSONPath Expressions</h2>
-            <p>
-              Finding the correct JSONPath expression manually can be difficult when working with large and
-              deeply nested JSON documents. This tool makes it easier by displaying your JSON as an
-              interactive tree.
-            </p>
-            <p>
-              Click a property or value in the JSON tree to generate its JSONPath. The extractor can provide
-              multiple path variants, including absolute paths, bracket notation, recursive descent, array
-              wildcards, and filter expressions.
-            </p>
-            <p>
-              Copy the generated expression and use it in your application, API tests, scripts, automation
-              workflows, or development tools.
-            </p>
-          </section>
-
           <!-- Section: Extract JSON Data with JSONPath -->
           <section class="seo-card" id="extract-json-data">
             <h2>Extract JSON Data with JSONPath</h2>
             <p>
               JSONPath makes it easy to extract specific values from deeply nested JSON. Start with the root
               symbol <code>$</code> and use property names, array indexes, wildcards, recursive descent, and
-              filters to select the data you need.
+              filters to select the data you need. For example, <code>$.users[*].name</code> returns the
+              name of every user in a <code>users</code> array.
             </p>
-            <h3>Example JSON</h3>
-            <pre><code>{
-  "users": [
-    {
-      "name": "John",
-      "age": 30,
-      "email": "john@example.com"
-    },
-    {
-      "name": "Sarah",
-      "age": 25,
-      "email": "sarah@example.com"
-    }
-  ]
-}</code></pre>
-            <h3>Extract all user names</h3>
-            <p>Use the following JSONPath expression:</p>
-            <pre><code>$.users[*].name</code></pre>
-            <p>The result is:</p>
-            <pre><code>["John", "Sarah"]</code></pre>
             <p>
-              You can use the JSONPath Extractor above to experiment with this expression and test it against
-              your own JSON documents.
+              Use the JSONPath Extractor above to test expressions like this against your own JSON documents.
             </p>
           </section>
 
@@ -734,25 +704,6 @@
             </p>
           </section>
 
-          <!-- Section: What is JSONPath? -->
-          <section class="seo-card" id="what-is-jsonpath">
-            <h2>What is JSONPath?</h2>
-            <p>
-              JSONPath is a query language for navigating and extracting data from JSON documents. It provides
-              expressions for selecting properties, array elements, nested objects, and values from complex
-              JSON structures.
-            </p>
-            <p>
-              JSONPath is often compared to XPath for XML. Developers commonly use it when working with REST
-              API responses, configuration files, application logs, automated tests, and other structured JSON
-              data.
-            </p>
-            <p>
-              Instead of manually traversing a JSON object in code, a JSONPath expression lets you describe
-              exactly which data you want to retrieve.
-            </p>
-          </section>
-
           <!-- Section: Developer Use Cases & Integrations -->
           <section class="seo-card" id="use-cases">
             <h2>Common JSONPath Use Cases &amp; Integrations</h2>
@@ -809,28 +760,6 @@
                 </p>
               </div>
             </div>
-          </section>
-
-          <!-- Section: Why Use This Tool? -->
-          <section class="seo-card" id="why-use">
-            <h2>Why Use This JSONPath Extractor?</h2>
-            <ul>
-              <li>
-                <strong>Automatic JSONPath generation:</strong> Click JSON nodes to generate useful path
-                expressions.
-              </li>
-              <li>
-                <strong>Interactive JSON tree:</strong> Explore deeply nested JSON without manually searching
-                through raw text.
-              </li>
-              <li><strong>JSONPath testing:</strong> Enter your own expressions and immediately inspect the results.</li>
-              <li>
-                <strong>Multiple path formats:</strong> Generate absolute, bracket, wildcard, recursive, and
-                filter expressions.
-              </li>
-              <li><strong>Private:</strong> JSON processing happens directly in your browser.</li>
-              <li><strong>No account required:</strong> Open the tool and start working with JSON immediately.</li>
-            </ul>
           </section>
 
           <!-- Section: Privacy First -->
@@ -913,14 +842,11 @@
           <nav class="footer-links" aria-label="Footer navigation">
             <a href="#main-content">Top</a>
             <a href="#how-to-use">How to Use</a>
-            <a href="#generate-jsonpath">Generate JSONPath</a>
             <a href="#extract-json-data">Extract Data</a>
             <a href="#jsonpath-examples">Examples</a>
             <a href="#syntax-cheat-sheet">Syntax</a>
             <a href="#rfc-compatibility">RFC 9535</a>
-            <a href="#what-is-jsonpath">What is JSONPath?</a>
             <a href="#use-cases">Use Cases</a>
-            <a href="#why-use">Why Use</a>
             <a href="#privacy-first">Privacy</a>
             <a href="#faq">FAQ</a>
           </nav>
