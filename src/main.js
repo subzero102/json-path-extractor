@@ -2,6 +2,7 @@ import './style.css';
 import { buildTree, clearTree, expandAndHighlightPath, searchJSON } from './treeBuilder.js';
 import { generateVariants } from './pathVariants.js';
 import { evaluate, evaluatePathsOnly, stringifyResult } from './evaluator.js';
+import { parseJSONError, positionToLineCol } from './jsonParse.js';
 
 const THEME_KEY = 'json-path-extractor:theme';
 const DEFAULT_THEME = 'dark';
@@ -228,25 +229,6 @@ function debounce(fn, ms) {
 
 function escapeHTML(s) {
   return s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-}
-
-function positionToLineCol(text, pos) {
-  const safe = Math.max(0, Math.min(pos, text.length));
-  let line = 1, col = 1;
-  for (let i = 0; i < safe; i++) {
-    if (text.charCodeAt(i) === 10) { line++; col = 1; }
-    else col++;
-  }
-  return { line, col };
-}
-
-function parseJSONError(e, text) {
-  const msg = e?.message || String(e);
-  const m = msg.match(/position\s+(\d+)/i);
-  if (!m) return { line: null, col: null, message: msg };
-  const pos = parseInt(m[1], 10);
-  const { line, col } = positionToLineCol(text, pos);
-  return { line, col, position: pos, message: msg };
 }
 
 function renderHighlight(text, errInfo) {
