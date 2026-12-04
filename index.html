@@ -168,19 +168,16 @@
         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
       </symbol>
     </svg>
-    <div class="app">
-      <header class="app-header">
-        <div class="app-header-text">
-          <h1>JSONPath Extractor &amp; Tester</h1>
-          <span class="header-sub"
-            >Extract JSON data, generate JSONPath expressions, and test queries online — 100% client-side</span
-          >
-          <p class="header-lead">
-            JSONPath Extractor is a free online tool for extracting data from JSON using JSONPath
-            expressions. Paste your JSON, explore the structure, automatically generate JSONPath
-            expressions, or test your own queries and see the results instantly.
-          </p>
-        </div>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="brand" href="#/">
+          <span class="brand-dot" aria-hidden="true"></span>
+          JSON Path Extract
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a class="nav-link" href="#/" data-nav="home" aria-current="page">Home</a>
+          <a class="nav-link" href="#/compare" data-nav="compare">Compare JSONs</a>
+        </nav>
         <button
           id="themeToggle"
           class="theme-toggle"
@@ -191,10 +188,27 @@
           <span class="theme-icon-light" aria-hidden="true">☀</span>
           <span class="theme-icon-dark" aria-hidden="true">☾</span>
         </button>
-      </header>
+      </div>
+    </header>
 
+    <div class="app">
       <!-- Main Application Landmark -->
       <main id="main-content" class="main-content">
+        <section id="view-home" class="view" data-view="home" aria-label="JSONPath extractor">
+          <div class="app-header home-hero">
+            <div class="app-header-text">
+              <h1>JSONPath Extractor &amp; Tester</h1>
+              <span class="header-sub"
+                >Extract JSON data, generate JSONPath expressions, and test queries online — 100% client-side</span
+              >
+              <p class="header-lead">
+                JSONPath Extractor is a free online tool for extracting data from JSON using JSONPath
+                expressions. Paste your JSON, explore the structure, automatically generate JSONPath
+                expressions, or test your own queries and see the results instantly.
+              </p>
+            </div>
+          </div>
+
         <!-- Interactive Tool Interface -->
         <div class="interactive-tool" aria-label="Interactive JSONPath tester tool">
           <!-- Zone A: Top Split-Pane -->
@@ -834,6 +848,87 @@
             </div>
           </section>
         </article>
+        </section>
+
+        <section id="view-compare" class="view" data-view="compare" hidden aria-label="Compare JSON files">
+          <div class="compare-head">
+            <div>
+              <h2>Compare JSON Files</h2>
+              <p class="compare-sub">
+                Both documents are normalized (keys sorted) before diffing, so pure key reordering never
+                shows up as a change. Everything runs in your browser.
+              </p>
+            </div>
+            <div class="compare-actions">
+              <button id="compareSwapBtn" class="btn-secondary" type="button">⇄ Swap</button>
+              <button id="compareSampleBtn" class="btn-secondary" type="button">Load sample pair</button>
+            </div>
+          </div>
+
+          <div class="compare-inputs">
+            <div class="card compare-pane">
+              <div class="card-header">
+                <label class="card-header-label" for="compareLeftInput">Original JSON <small>left</small></label>
+                <div class="card-header-actions">
+                  <button class="btn-card-action" type="button" data-file-for="compareLeftInput">Upload</button>
+                  <button class="btn-card-action" type="button" data-clear-for="compareLeftInput">Clear</button>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="drop-zone">
+                  <textarea
+                    id="compareLeftInput"
+                    spellcheck="false"
+                    aria-label="Original JSON document"
+                    placeholder="Paste JSON, drop a .json file, or click Upload"
+                  ></textarea>
+                  <input type="file" accept=".json,application/json" data-file-input="compareLeftInput" hidden />
+                </div>
+                <div id="compareLeftError" class="error-msg" role="status" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <div class="card compare-pane">
+              <div class="card-header">
+                <label class="card-header-label" for="compareRightInput">Modified JSON <small>right</small></label>
+                <div class="card-header-actions">
+                  <button class="btn-card-action" type="button" data-file-for="compareRightInput">Upload</button>
+                  <button class="btn-card-action" type="button" data-clear-for="compareRightInput">Clear</button>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="drop-zone">
+                  <textarea
+                    id="compareRightInput"
+                    spellcheck="false"
+                    aria-label="Modified JSON document"
+                    placeholder="Paste JSON, drop a .json file, or click Upload"
+                  ></textarea>
+                  <input type="file" accept=".json,application/json" data-file-input="compareRightInput" hidden />
+                </div>
+                <div id="compareRightError" class="error-msg" role="status" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="compare-toolbar">
+            <div class="diff-summary" id="diffSummary" aria-live="polite"></div>
+            <div class="diff-controls">
+              <label class="toggle"><input type="checkbox" id="sortArraysToggle" /> Sort arrays by key</label>
+              <label class="toggle"><input type="checkbox" id="showAllToggle" /> Show unchanged</label>
+              <div class="output-mode-tabs" role="tablist" aria-label="Diff view mode">
+                <button type="button" class="mode-tab active" id="diffTabSide" role="tab" aria-selected="true">Side by side</button>
+                <button type="button" class="mode-tab" id="diffTabNormalized" role="tab" aria-selected="false">Normalized</button>
+              </div>
+              <button id="copyDiffBtn" class="btn-copy-output" type="button">Copy changes</button>
+            </div>
+          </div>
+
+          <div id="diffView" class="diff-view" role="region" aria-label="JSON comparison results" hidden></div>
+          <div id="diffPlaceholder" class="diff-placeholder">
+            Paste, drop, or upload JSON into both panes to see a live comparison.
+          </div>
+        </section>
       </main>
 
       <footer class="app-footer">

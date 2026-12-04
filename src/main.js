@@ -2,6 +2,8 @@ import './style.css';
 import { buildTree, clearTree, expandAndHighlightPath, searchJSON } from './treeBuilder.js';
 import { generateVariants } from './pathVariants.js';
 import { evaluate, evaluatePathsOnly, stringifyResult } from './evaluator.js';
+import { initRouter } from './router.js';
+import { initCompareView } from './compare/compareView.js';
 import { parseJSONError, positionToLineCol } from './jsonParse.js';
 
 const THEME_KEY = 'json-path-extractor:theme';
@@ -562,4 +564,6 @@ function initInteractiveExamples() {
   });
 }
 initInteractiveExamples();
+initCompareView();
+initRouter();
 
